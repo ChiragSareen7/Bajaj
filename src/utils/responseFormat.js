@@ -3,7 +3,7 @@
  * Ensures all API responses conform to the mandated structure.
  */
 
-const OFFICIAL_EMAIL = 'chirag1167.be23@chitkarauniversity.edu.in';
+const OFFICIAL_EMAIL = process.env.OFFICIAL_EMAIL || 'chirag1167.be23@chitkarauniversity.edu.in';
 
 /**
  * Builds the mandatory success response object.

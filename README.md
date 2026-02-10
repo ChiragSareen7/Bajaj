@@ -30,13 +30,16 @@ Production-ready REST API for the university qualifier assessment. Two public en
 | Variable         | Required | Description                                      |
 |------------------|----------|--------------------------------------------------|
 | `PORT`           | No       | Server port. Defaults to `3000`. Set by Render.  |
+| `OFFICIAL_EMAIL` | No       | Your Chitkara email for API responses. Defaults to `chirag1167.be23@chitkarauniversity.edu.in` if not set. |
 | `GROQ_API_KEY`   | For AI   | Groq API key. Required only when using `POST /bfhl` with key `"AI"`.         |
 
 Create a `.env` file from the template:
 
 ```bash
 cp .env.example .env
-# Edit .env and set GROQ_API_KEY if you use the AI endpoint.
+# Edit .env and set:
+# - OFFICIAL_EMAIL (your Chitkara email)
+# - GROQ_API_KEY (if you use the AI endpoint)
 ```
 
 ## Run Locally
@@ -223,6 +226,7 @@ If Groq is unavailable or misconfigured, the API returns **HTTP 502** with an er
 
 2. **Environment**
    - In Render dashboard → Environment, add:
+     - `OFFICIAL_EMAIL` (your Chitkara email, e.g. `chirag1167.be23@chitkarauniversity.edu.in`).
      - `GROQ_API_KEY` (if you use the AI endpoint).
    - `PORT` is set by Render; do not set it manually.
 
@@ -275,6 +279,7 @@ Railway sets `PORT` automatically; the app already uses `process.env.PORT`.
 2. Go to the **Variables** tab.
 3. Click **Add Variable** or **RAW Editor**.
 4. Add:
+   - `OFFICIAL_EMAIL` = your Chitkara email (e.g. `chirag1167.be23@chitkarauniversity.edu.in`).
    - `GROQ_API_KEY` = your Groq API key (required for the AI key in POST /bfhl).
 
 Do **not** set `PORT`; Railway provides it.
